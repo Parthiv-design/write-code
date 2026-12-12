@@ -1,0 +1,14 @@
+# Build Dependency (used by exebuilder.py to package writecode.py into an executable):
+pyinstaller>=6.0.0
+
+# Runtime Dependencies:
+# None! writecode.py uses only Python's built-in standard library (Python 3.10+), including tkinter.
+#
+# Linux users only (if tkinter is missing from your base Python install):
+#   Debian / Ubuntu : sudo apt install python3-tk
+#   Fedora / RHEL   : sudo dnf install python3-tkinter
+#   Arch Linux      : sudo pacman -S tk
+
+# Optional Runtime Dependency:
+# Uncomment below to enable the global Ctrl+Alt+W background hotkey in keyboard_shortcuts.py:
+keyboard>=0.13.5
