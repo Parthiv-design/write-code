@@ -53,21 +53,21 @@ jobs:
         run: python -m pip install --upgrade pip pyinstaller
 
       - name: Build Executable with exebuilder.py
-        run: python exebuilder.py --name WriteCode --distpath release_out --clean-build-files
+        run: python exebuilder.py --onedir --name WriteCode --distpath release_out --clean-build-files
 
       - name: Package Release Archive (Windows)
         if: runner.os == 'Windows'
         shell: pwsh
         run: |
-          Copy-Item README.md, LICENSE -Destination release_out -ErrorAction SilentlyContinue
-          Compress-Archive -Path release_out\* -DestinationPath "${{ matrix.artifact_name }}.zip"
+          Copy-Item README.md, LICENSE -Destination release_out\WriteCode -ErrorAction SilentlyContinue
+          Compress-Archive -Path release_out\WriteCode\* -DestinationPath "${{ matrix.artifact_name }}.zip"
 
       - name: Package Release Archive (macOS / Linux)
         if: runner.os != 'Windows'
         run: |
-          cp README.md release_out/ 2>/dev/null || true
-          cp LICENSE release_out/ 2>/dev/null || true
-          tar -czvf "${{ matrix.artifact_name }}.tar.gz" -C release_out .
+          cp README.md release_out/WriteCode/ 2>/dev/null || true
+          cp LICENSE release_out/WriteCode/ 2>/dev/null || true
+          tar -czvf "${{ matrix.artifact_name }}.tar.gz" -C release_out/WriteCode .
 
       - name: Upload Build Artifact
         uses: actions/upload-artifact@v4
