@@ -52,7 +52,7 @@ jobs:
       - name: Install PyInstaller
         run: python -m pip install --upgrade pip pyinstaller
 
-      - name: Build Executable with exebuilder.py
+      - name: Build Executable with exebuilder.py (--onedir)
         run: python exebuilder.py --onedir --name WriteCode --distpath release_out --clean-build-files
 
       - name: Package Release Archive (Windows)
