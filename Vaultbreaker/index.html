@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vault Breaker</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="hero">
+    <div id="hero-icon"></div>
+    <h1>VAULT BREAKER</h1>
+  </header>
+
+  <div class="card rules-card">
+    <div class="tutorial-header">
+      <div class="tut-header-left">
+        <span id="tut-step-badge" class="tut-badge">STEP 1 OF 5</span>
+        <div id="tut-dots" class="tut-dots"></div>
+      </div>
+      <button id="tut-toggle-btn" class="btn-toggle-rules" onclick="toggleTutorial()">Hide Rules ▲</button>
+    </div>
+
+    <div id="tutorial-content">
+      <div class="tutorial-body">
+        <div id="tut-icon" class="tut-icon"></div>
+        <h3 id="tut-title" class="gold-text no-top"></h3>
+        <p id="tut-desc" class="tut-desc"></p>
+      </div>
+
+      <div class="tutorial-nav">
+        <button id="tut-prev" class="btn-nav" onclick="changeTutorialStep(-1)">⬅️ Back</button>
+        <button id="tut-next" class="btn-nav btn-next" onclick="changeTutorialStep(1)">Next ➡️</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="host-screen" class="card hidden">
+    <h3>Start a New Game Room (Host)</h3>
+    <input id="host-name" placeholder="Enter Your Name" maxlength="16" />
+    <label for="maxPlayers">How many players?</label>
+    <select id="maxPlayers">
+      <option value="0" selected>Unlimited Players (∞)</option>
+      <option value="1">1 Player (Solo)</option>
+      <option value="2">2 Players</option>
+      <option value="4">4 Players</option>
+      <option value="8">8 Players</option>
+      <option value="16">16 Players</option>
+    </select>
+    <label class="checkbox-row">
+      <input type="checkbox" id="save-json" checked />
+      <span>Save game results (.json) when match ends</span>
+    </label>
+    <button class="btn-green" onclick="createHostRoom()">Create Game Room</button>
+    <p class="switch-link">Not the host? <a href="/playerjoin">Join a game here</a></p>
+  </div>
+
+  <div id="player-screen" class="card hidden">
+    <h3>Join a Game</h3>
+    <input id="join-code" placeholder="Enter 7-Letter Game Code" maxlength="7" />
+    <input id="player-name" placeholder="Enter Your Name" maxlength="16" />
+    <button onclick="joinPlayerRoom()">Join Game!</button>
+    <p id="join-err" class="error-text"></p>
+    <p class="switch-link">Want to host? <a href="/hostjoin">Create a room here</a></p>
+  </div>
+
+  <div id="game-screen" class="hidden">
+    <div id="podium-card" class="card podium-card hidden">
+      <div id="calculating-screen" class="calculating-screen">
+        <div class="vault-spinner"></div>
+        <h2 class="podium-title">CALCULATING RESULTS...</h2>
+        <p class="podium-reason">Auditing gold, counting hearts, and sealing the vault...</p>
+      </div>
+
+      <div id="final-results-screen" class="hidden">
+        <div class="podium-header">
+          <span class="siren-badge">MATCH CONCLUDED</span>
+          <h2 id="podium-title" class="podium-title">FINAL LEADERBOARD</h2>
+          <p id="podium-reason" class="podium-reason"></p>
+        </div>
+        <div id="podium-list" class="podium-list"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="status-bar">
+        <span>Room Code: <strong id="disp-code" class="gold-text big-code"></strong></span>
+        <span>Floor: <strong id="disp-floor">1</strong></span>
+        <span>Timer: <strong id="disp-timer" class="danger-text">10.0s</strong></span>
+      </div>
+      <div id="players-list" class="players-list"></div>
+      <button id="start-btn" class="btn-green hidden" onclick="post('/start', {})">START GAME!</button>
+      <div class="host-controls">
+        <button id="cashout-btn" class="btn-gold hidden" onclick="post('/cashout', {})">WIN &amp; CASH OUT</button>
+        <button id="stop-btn" class="btn-red hidden" onclick="post('/stop', {})">STOP GAME</button>
+      </div>
+      <button id="download-btn" class="btn-cyan hidden" onclick="downloadResults()">DOWNLOAD RESULTS (.JSON)</button>
+      <button id="new-room-btn" class="btn-purple hidden" onclick="location.reload()">MAKE ANOTHER ROOM</button>
+    </div>
+
+    <div id="shop-card" class="card shop-card hidden">
+      <h3 class="gold-text no-top">TREASURE SHOP! Spend Your Points:</h3>
+      <button onclick="post('/shop', {item: 'shield'})">🛡️ Bomb Shield (400 pts) — Blocks 1 explosion!</button>
+      <button onclick="post('/shop', {item: 'emp'})">📡 Safe Scanner (300 pts) — Opens 3 safe boxes!</button>
+      <button onclick="post('/shop', {item: 'flares'})">❤️ +2 Extra Hearts (350 pts)</button>
+      <button id="next-floor-btn" class="btn-green hidden" onclick="post('/next_floor', {})">GO TO NEXT FLOOR! (HOST)</button>
+    </div>
+
+    <div id="board-card" class="card hidden">
+      <div id="turn-banner" class="turn-banner"></div>
+      <button id="emp-btn" class="btn-cyan hidden" onclick="post('/emp', {})">📡 USE SAFE SCANNER (3 FREE BOXES)</button>
+      <div class="grid" id="grid"></div>
+    </div>
+
+    <div class="card">
+      <strong>What Just Happened:</strong>
+      <div id="log" class="log-box"></div>
+    </div>
+  </div>
+
+  <script src="/ui_effects.js"></script>
+  <script src="/script.js"></script>
+</body>
+</html>
